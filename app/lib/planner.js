@@ -72,7 +72,7 @@ export function makePlan(snap, brief, rules = RULES) {
   }
   const list = [...picks.values()].sort((a, b) => b.cost - a.cost);
   const total = totals(list, rules);
-  return { picks: list, spent: brief.budget - left, left, total, considered: all.length, open: open.length, next: open.filter(o => !picks.has(o.id)).slice(0, 5), stopped: all.filter(o => o.stop.length).sort((a, b) => b.value - a.value) };
+  return { picks: list, spent: brief.budget - left, left, total, considered: all.length, open: open.length, next: open.filter(o => !picks.has(o.id)).slice(0, 5).map(o => ({ ...o, full: (onTopic.get(o.topic) ?? 0) + o.price > topicCap && o.price <= brief.budget * rules.maxTopic })), stopped: all.filter(o => o.stop.length).sort((a, b) => b.value - a.value) };
 }
 
 // small seeded generator, so the same plan always shows the same range
@@ -106,9 +106,10 @@ export function whyNot(snap, brief, id, rules = RULES) {
   if (now.picks.some(p => p.id === id)) return { found: true, inPlan: true, pick: now.picks.find(p => p.id === id) };
   const o = options(snap, brief, rules).find(x => x.id === id);
   if (!o) return { found: true, creator: c, reason: 'other_topics' };
+  const spentOn = now.picks.filter(p => p.topic === o.topic).reduce((s, p) => s + p.cost, 0), topics = new Set(now.picks.map(p => p.topic));
+  const fullTopic = topics.size > 1 && spentOn + o.price > rules.maxTopic * brief.budget && o.value >= Math.min(...now.picks.map(p => p.value));
   const withThem = makePlan(snap, { ...brief, exclude: (brief.exclude ?? []).filter(x => x !== id), force: [...(brief.force ?? []), id] }, rules);
-  const last = Math.min(...now.picks.map(p => p.exp / p.price));
-  return { found: true, creator: c, option: o, reason: o.stop[0] ?? (o.price > brief.budget ? 'too_expensive' : 'less_for_the_money'), perRupee: o.exp / o.price, weakestInPlan: last, change: withThem.total.expected - now.total.expected, moved: now.picks.filter(p => !withThem.picks.some(q => q.id === p.id)).map(p => p.id) };
+  return { found: true, creator: c, option: o, reason: o.stop[0] ?? (o.price > (brief.maxShare ?? rules.maxShare) * brief.budget ? 'too_expensive' : fullTopic ? 'topic_full' : 'less_for_the_money'), change: withThem.total.expected - now.total.expected, moved: now.picks.filter(p => !withThem.picks.some(q => q.id === p.id)).map(p => p.id) };
 }
 
 // what each agent changed: the same plan again with that agent switched off

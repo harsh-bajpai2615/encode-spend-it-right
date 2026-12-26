@@ -55,7 +55,7 @@ const set = (id, posts) => work(() => post('/api/set', { brief, id, posts }), 'M
 function chips() {
   const c = $('#chips'); c.replaceChildren();
   const s = !plan ? ['We are launching a sunscreen for college students and we have ₹10 lakh', 'A budget phone for people who play mobile games, ₹10,00,000']
-    : [plan.givenUp[0] && `Why not creator ${plan.givenUp[0].id} ?`, brief.budget > 600000 && 'Cut the budget to ₹6,00,000', 'How sure are you ?', 'Where do the fees come from ?'].filter(Boolean).slice(0, 3);
+    : [...plan.givenUp.map(g => `Why not creator ${g.id} ?`).filter(t => !said.some(s => s[0] === t)).slice(0, 1), brief.budget > 600000 && 'Cut the budget to ₹6,00,000', 'How sure are you ?', 'Where do the fees come from ?'].filter(Boolean).slice(0, 3);
   for (const t of s) c.append(el('button', { type: 'button', on: () => send(t) }, t));
   $('#again').hidden = !plan;
   if (plan) box.placeholder = 'Question it or change it, in your own words';
