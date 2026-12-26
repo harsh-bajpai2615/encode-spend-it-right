@@ -5,7 +5,9 @@ const { fill, amounts, creatorIds } = await import('../lib/words.js');
 const { makePlan, options, whyNot, influence } = await import('../lib/planner.js');
 const { handle } = await import('../lib/handler.js');
 import { readFileSync } from 'node:fs';
+const { book, view } = await import('../lib/copilot.js');
 const snap = JSON.parse(readFileSync(new URL('../data/snap_2019-07-01.json', import.meta.url)));
+const shelf = book(snap, JSON.parse(readFileSync(new URL('../data/topics.json', import.meta.url))), { campaigns: 1, inside_range: .8 });
 const busy = [...snap.creators.reduce((m, c) => { for (const t of c.topics) m.set(t[0], (m.get(t[0]) ?? 0) + 1); return m; }, new Map())].sort((a, b) => b[1] - a[1]).slice(0, 40).map(x => x[0]);
 const brief = { topics: busy.slice(0, 3).map(id => ({ id, w: 1 })), budget: 1e6 };
 
@@ -43,6 +45,14 @@ test('leaving out and fixed posts are respected', () => {
   assert.ok(!makePlan(snap, { ...brief, exclude: [id] }).picks.some(p => p.id === id));
   assert.equal(makePlan(snap, { ...brief, postsFor: { [id]: 2 } }).picks.find(p => p.id === id).posts, 2);
   assert.ok(influence(snap, brief).intel);
+});
+test('a disagreement is shown only when the audit really changed the plan', () => {
+  let shown = 0;
+  for (const id of busy) {
+    const q = { topics: [{ id, w: 1 }], topicsBeforeTrend: [{ id, w: 1 }], budget: 1e6, exclude: [], force: [] }, v = view(shelf, q), free = makePlan(snap, { ...q, noAudit: true }).picks.map(p => p.id);
+    for (const t of v.talk.filter(t => /audit/i.test(t.text) || /^The same happened/.test(t.text))) { shown++; assert.ok(free.includes(t.id) && !v.picks.some(p => p.id === t.id), t.text); }
+  }
+  assert.ok(shown > 0, `only ${shown} disagreements seen`);
 });
 test('a whole conversation', async () => {
   const say = (text, b) => handle('/api/turn', { text, brief: b }).then(r => r[1]);

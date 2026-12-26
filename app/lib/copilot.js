@@ -139,8 +139,9 @@ export function explain(b, p) {
 export function view(b, brief) {
   const inf = influence(b.snap, brief), plan = inf.full, T = i => b.topics.get(i);
   const row = p => ({ id: p.id, topic: T(p.topic).label, posts: p.posts, limit: p.limit, price: p.price, cost: p.cost, lo: p.lo, mid: p.mid, hi: p.hi, exp: p.exp, usual: p.creator.usual, subs: p.creator.subs, up: p.creator.up, cat: p.creator.cat, trust: p.creator.trust, india: p.creator.india, forced: p.forced, ...explain(b, p) });
-  const gone = plan.stopped.filter(o => o.stop[0] === 'numbers_to_check').slice(0, 3);
-  const all = b.snap.creators, better = gone.filter(o => o.value > Math.min(...plan.picks.map(p => p.value)));
+  const gone = plan.stopped.filter(o => o.stop[0] === 'numbers_to_check').slice(0, 6);
+  // a disagreement is shown only if the plan without the audit would really have backed them
+  const all = b.snap.creators, better = inf.audit.removed.map(i => plan.stopped.find(o => o.id === i)).filter(o => o?.stop[0] === 'numbers_to_check').sort((x, y) => y.exp - x.exp);
   const talk = [], floor = Math.min(...plan.picks.map(p => p.value));
   for (const [i, o] of better.slice(0, 2).entries()) talk.push({ id: o.id, text: i ? `The same happened with ${name(o.id)}: ${count(o.exp)} expected views for ${rupees(o.price)}, but ${o.creator.why.map(k => SIGN[k]).join(' and ') || 'numbers that look unusual as a whole'}` : `The prediction liked ${name(o.id)}: ${count(o.exp)} views expected for ${rupees(o.price)} a post. The audit found ${o.creator.why.map(k => SIGN[k]).join(' and ') || 'numbers that look unusual as a whole'}. I went with the audit, because a wrong number here means money spent on nobody. Ask them for their own analytics, and if it looks fine I can bring them back` });
   for (const p of plan.picks.filter(p => p.watch).slice(0, 2)) talk.push({ id: p.id, text: `${name(p.id)} is worth a try but has one odd sign, so it gets one post and I count only the middle of the prediction` });
