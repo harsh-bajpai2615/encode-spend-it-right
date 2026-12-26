@@ -1,0 +1,45 @@
+{
+ "ratio": {
+  "times_followed": 4.07,
+  "wins_followed": 0.96,
+  "times_own_average": 1.031,
+  "wins_own_average": 0.69,
+  "median_views": 6102398
+ },
+ "p50": {
+  "times_followed": 3.37,
+  "wins_followed": 0.938,
+  "times_own_average": 0.999,
+  "wins_own_average": 0.5,
+  "median_views": 4954732
+ },
+ "avgv": {
+  "times_followed": 4.02,
+  "wins_followed": 0.954,
+  "times_own_average": 1.0,
+  "wins_own_average": 0.0,
+  "median_views": 6103040
+ },
+ "most_followed": {
+  "times_followed": 1.0,
+  "wins_followed": 0.0,
+  "times_own_average": 0.249,
+  "wins_own_average": 0.046,
+  "median_views": 1416976
+ },
+ "ratio_by_date": {
+  "2019-05-01": [
+   4.18,
+   1.033
+  ],
+  "2019-06-01": [
+   4.09,
+   1.026
+  ],
+  "2019-07-01": [
+   3.98,
+   1.034
+  ]
+ },
+ "plans": 990
+}

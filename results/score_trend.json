@@ -1,0 +1,46 @@
+{
+ "grow april": {
+  "n": 1500,
+  "model_rank": 0.277,
+  "same_as_last_month": -0.255,
+  "last_year": 0.09,
+  "top20_model": 0.66,
+  "top20_last_month": 0.23,
+  "any_topic": 0.479,
+  "mae": 0.0988,
+  "mae_no_change": 0.1038
+ },
+ "grow test": {
+  "n": 2700,
+  "model_rank": 0.273,
+  "same_as_last_month": -0.288,
+  "last_year": 0.11,
+  "top20_model": 0.656,
+  "top20_last_month": 0.256,
+  "any_topic": 0.484,
+  "mae": 0.1005,
+  "mae_no_change": 0.1053
+ },
+ "next_lift april": {
+  "n": 1500,
+  "model_rank": 0.481,
+  "same_as_last_month": 0.476,
+  "last_year": null,
+  "top20_model": 0.81,
+  "top20_last_month": 0.84,
+  "any_topic": 0.5,
+  "mae": 0.1115,
+  "mae_no_change": 0.1242
+ },
+ "next_lift test": {
+  "n": 2700,
+  "model_rank": 0.518,
+  "same_as_last_month": 0.502,
+  "last_year": null,
+  "top20_model": 0.811,
+  "top20_last_month": 0.833,
+  "any_topic": 0.5,
+  "mae": 0.1183,
+  "mae_no_change": 0.1196
+ }
+}

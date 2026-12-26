@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spend it right</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="empty">
+<a class="skip" href="#plan">Go to the plan</a>
+<main>
+  <section id="talk" aria-label="Conversation">
+    <header><h1>Spend it right</h1><button id="again" type="button" hidden>New campaign</button></header>
+    <div id="intro">
+      <p class="lead">Tell me what you are launching, who it is for and how much you can spend.</p>
+      <p class="sub">I will come back with a plan: which creators to back, what to pay each one and what to expect. You can question any of it.</p>
+    </div>
+    <ol id="log" aria-live="polite"></ol>
+    <form id="say">
+      <label for="text" class="hide">Your message</label>
+      <textarea id="text" rows="3" maxlength="600" placeholder="We are launching a sunscreen for college students and we have ₹10 lakh"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+    <div id="chips"></div>
+    <p class="base">You are planning on <b>1 July 2019</b>, with real public YouTube posts up to that day. Fees are assumed. Creators are shown by number, not by name.</p>
+  </section>
+  <section id="plan" aria-label="Plan" tabindex="-1"></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

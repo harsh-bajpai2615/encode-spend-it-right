@@ -1,0 +1,39 @@
+{
+ "creators": 14765,
+ "levels": {
+  "0": 13761,
+  "1": 575,
+  "2": 429
+ },
+ "reasons": {
+  "few_views": 134,
+  "followers_without_views": 55,
+  "few_reactions": 586,
+  "too_many_reactions": 0,
+  "follower_jump": 10,
+  "losing_followers": 86
+ },
+ "planted": {
+  "25% more followers in one week": {
+   "noticed": 0.507,
+   "serious": 0.397
+  },
+  "50% more followers in one week": {
+   "noticed": 0.667,
+   "serious": 0.487
+  },
+  "100% more followers in one week": {
+   "noticed": 0.747,
+   "serious": 0.603
+  },
+  "300% more followers in one week": {
+   "noticed": 0.883,
+   "serious": 0.693
+  }
+ },
+ "next_month_vs_usual": {
+  "0": 0.973,
+  "1": 0.923,
+  "2": 0.915
+ }
+}

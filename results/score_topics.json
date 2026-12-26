@@ -1,0 +1,146 @@
+{
+ "rows": [
+  500000,
+  143280,
+  426065
+ ],
+ "pad": 0.1244,
+ "april": {
+  "with_topics": {
+   "mae_log": 0.8203,
+   "typical_times_off": 1.797,
+   "r2": 0.7285,
+   "within2x": 0.564
+  },
+  "without": {
+   "mae_log": 0.8307,
+   "typical_times_off": 1.808,
+   "r2": 0.7217,
+   "within2x": 0.561
+  },
+  "own_median": {
+   "mae_log": 0.8923,
+   "typical_times_off": 1.886,
+   "r2": 0.6776,
+   "within2x": 0.534
+  }
+ },
+ "test": {
+  "with_topics": {
+   "mae_log": 0.8194,
+   "typical_times_off": 1.784,
+   "r2": 0.7433,
+   "within2x": 0.571
+  },
+  "without": {
+   "mae_log": 0.83,
+   "typical_times_off": 1.797,
+   "r2": 0.7384,
+   "within2x": 0.564
+  },
+  "own_median": {
+   "mae_log": 0.8872,
+   "typical_times_off": 1.879,
+   "r2": 0.7031,
+   "within2x": 0.537
+  }
+ },
+ "cover80": 0.7973,
+ "width_times": 11.9,
+ "cover_by_month": {
+  "5": 0.803,
+  "6": 0.807,
+  "7": 0.783
+ },
+ "cover_by_cat": {
+  "Autos & Vehicles": 0.808,
+  "Comedy": 0.803,
+  "Education": 0.785,
+  "Entertainment": 0.804,
+  "Gaming": 0.799,
+  "Howto & Style": 0.796,
+  "People & Blogs": 0.817,
+  "Pets & Animals": 0.807,
+  "Science & Technology": 0.801,
+  "Sports": 0.786,
+  "Travel & Events": 0.772
+ },
+ "test_by_result": {
+  "flop below half": {
+   "mae_log": 1.2014,
+   "typical_times_off": 2.806,
+   "r2": 0.5393,
+   "within2x": 0.26
+  },
+  "usual": {
+   "mae_log": 0.3752,
+   "typical_times_off": 1.363,
+   "r2": 0.9407,
+   "within2x": 0.865
+  },
+  "hit above 5x": {
+   "mae_log": 2.323,
+   "typical_times_off": 8.215,
+   "r2": -0.8189,
+   "within2x": 0.035
+  }
+ },
+ "top": [
+  [
+   "med60",
+   0.4373
+  ],
+  [
+   "med",
+   0.164
+  ],
+  [
+   "mean",
+   0.1001
+  ],
+  [
+   "dur_gap",
+   0.0258
+  ],
+  [
+   "tlift",
+   0.0222
+  ],
+  [
+   "cat",
+   0.0197
+  ],
+  [
+   "l_sub4",
+   0.0182
+  ],
+  [
+   "l_dur",
+   0.0168
+  ],
+  [
+   "worst",
+   0.0158
+  ],
+  [
+   "lavg60",
+   0.0142
+  ],
+  [
+   "sd",
+   0.0136
+  ],
+  [
+   "l_view4",
+   0.0113
+  ],
+  [
+   "vps",
+   0.011
+  ],
+  [
+   "react_past",
+   0.0109
+  ]
+ ]
+}

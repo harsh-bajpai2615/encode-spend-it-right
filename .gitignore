@@ -1,0 +1,11 @@
+.venv/
+/data/
+/work/
+app/node_modules/
+__pycache__/
+*.duckdb
+*.parquet
+*.joblib
+*.bak*
+.DS_Store
+.env

@@ -1,0 +1,24 @@
+{
+ "posts": 392,
+ "llm": "qwen3.5:9b, run on our own PC, temperature 0",
+ "model": {
+  "mae_log": 0.759,
+  "typical_times_off": 1.72,
+  "within2x": 0.579
+ },
+ "llm_guess": {
+  "mae_log": 1.633,
+  "typical_times_off": 2.34,
+  "within2x": 0.431
+ },
+ "own_median": {
+  "mae_log": 0.837,
+  "typical_times_off": 1.85,
+  "within2x": 0.554
+ },
+ "llm_worse_by": [
+  0.677,
+  0.87,
+  1.085
+ ]
+}
