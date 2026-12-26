@@ -6,6 +6,8 @@ Made by team Vagabonds for EnCode 2027, IIT Guwahati, on the problem statement b
 
 **Live app:** https://spend.ramyaventures.in
 
+**Report:** [docs/report.pdf](docs/report.pdf), 4 pages
+
 ## What it does
 
 - Reads the goal in plain words, without forms or filters, and gives a plan straight away

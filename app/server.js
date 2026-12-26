@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { handle } from './lib/handler.js';
@@ -12,6 +13,8 @@ function tooMany(q) {
 }
 const turn = async f => { if (running >= 3) await new Promise(r => queue.push(r)); running++; try { return await f(); } finally { running--; queue.shift()?.(); } };
 const root = new URL('./public/', import.meta.url).pathname;
+// Cloudflare keeps scripts for hours, so a changed file needs a new address
+const version = createHash('sha1').update(await readFile(root + 'app.js')).update(await readFile(root + 'style.css')).digest('hex').slice(0, 8);
 http.createServer(async (q, s) => {
   const send = (code, o) => { s.writeHead(code, { 'content-type': 'application/json' }); s.end(JSON.stringify(o)); };
   try {
@@ -25,8 +28,9 @@ http.createServer(async (q, s) => {
     }
     const file = join(root, normalize(path === '/' ? '/index.html' : path));
     if (!file.startsWith(root)) return send(404, { error: 'Not found' });
-    const data = await readFile(file).catch(() => null);
+    let data = await readFile(file).catch(() => null);
     if (!data) return send(404, { error: 'Not found' });
+    if (data && file.endsWith('index.html')) data = String(data).replace(/"(app\.js|style\.css)"/g, `"$1?v=${version}"`);
     s.writeHead(200, { 'cache-control': extname(file) === '.woff2' ? 'max-age=604800' : 'no-cache', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'", 'content-type': TYPE[extname(file)] ?? 'application/octet-stream' }); s.end(data);
   } catch (e) { console.error(e); send(500, { error: 'Something broke on our side, please send it again' }); }
 }).listen(process.env.PORT ?? 4319, () => console.log('http://localhost:' + (process.env.PORT ?? 4319)));

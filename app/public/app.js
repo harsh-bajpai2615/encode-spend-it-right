@@ -33,6 +33,7 @@ function speak(text, who = 'it', offer) {
   log.append(li); log.scrollTop = log.scrollHeight; return li;
 }
 
+const picked = p => p.picks.map(q => `${q.id}:${q.posts}`).join();
 async function work(job, note) {
   if (busy) return; busy = true; $('#send').disabled = true; sheet.classList.add('busy');
   const w = speak(note, 'it wait');
@@ -40,7 +41,11 @@ async function work(job, note) {
     const r = await job(); w.remove();
     if (r.reply) speak(r.reply, 'it', r.offer);
     if (r.brief) brief = r.brief;
-    if (r.plan) { plan = r.plan; approved = false; draw(r.focus); }
+    if (r.plan) {
+      // a question alone does not take the approval back
+      const same = approved && picked(r.plan) === picked(plan);
+      plan = r.plan; if (!same) { approved = false; draw(r.focus); }
+    }
   } catch (e) { w.remove(); speak(e.message); } finally { busy = false; $('#send').disabled = false; sheet.classList.remove('busy'); chips(); }
 }
 function send(text) {
@@ -59,6 +64,7 @@ function chips() {
   for (const t of s) c.append(el('button', { type: 'button', on: () => send(t) }, t));
   $('#again').hidden = !plan;
   if (plan) box.placeholder = 'Question it or change it, in your own words';
+  log.scrollTop = log.scrollHeight;
 }
 
 const lg = v => Math.log10(Math.max(v, 1));
